@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { AppLayout } from "@/components/AppLayout";
 import { Card, Input } from "@/components/ui";
 import { useListConversations, useGetConversation, useSendChatMessage, useListWhatsappAccounts } from "@workspace/api-client-react";
-import { Send, User, Search } from "lucide-react";
+import { Send, User, Search, MessageCircle } from "lucide-react";
 import { cn, formatDate } from "@/lib/utils";
 
 export function Chat() {
