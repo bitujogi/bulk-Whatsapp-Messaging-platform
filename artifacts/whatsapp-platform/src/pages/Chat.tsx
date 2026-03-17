@@ -86,10 +86,10 @@ export function Chat() {
     );
   });
 
-  const filteredContacts = contacts?.filter((c) => {
+  const filteredContacts = (contacts as any)?.contacts?.filter((c: any) => {
     const q = contactSearch.toLowerCase();
     return !q || c.name?.toLowerCase().includes(q) || c.phone?.toLowerCase().includes(q);
-  });
+  }) ?? [];
 
   const activeConv = conversations?.find((c) => c.phone === activePhone);
 
