@@ -1,0 +1,4 @@
+2026/03/17-05:03:05.695 1975 Creating DB /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_3/Default/GCM Store since it was missing.
+2026/03/17-05:03:05.711 1975 Reusing MANIFEST /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_3/Default/GCM Store/MANIFEST-000001
+2026/03/17-05:03:05.712 1975 Recovering log #3
+2026/03/17-05:03:05.712 1975 Reusing old log /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_3/Default/GCM Store/000003.log 

@@ -1,0 +1,19 @@
+2026/03/17-05:04:29.983 1b66 Reusing MANIFEST /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_2/Default/IndexedDB/https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/03/17-05:04:29.986 1b66 Recovering log #115
+2026/03/17-05:04:30.067 1b66 Reusing old log /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_2/Default/IndexedDB/https_web.whatsapp.com_0.indexeddb.leveldb/000115.log 
+2026/03/17-05:04:32.132 1b5c Level-0 table #123: started
+2026/03/17-05:04:32.210 1b5c Level-0 table #123: 582961 bytes OK
+2026/03/17-05:04:32.228 1b5c Delete type=0 #115
+2026/03/17-05:04:32.229 1b5e Manual compaction at level-0 from '\x00*\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00+\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/03/17-05:04:32.253 1b5d Compacting 1@1 + 4@2 files
+2026/03/17-05:04:32.510 1b5d Generated table #124@1: 47359 keys, 2265707 bytes
+2026/03/17-05:04:32.741 1b5d Generated table #125@1: 15994 keys, 2165943 bytes
+2026/03/17-05:04:32.995 1b5d Generated table #126@1: 78537 keys, 2223407 bytes
+2026/03/17-05:04:33.028 1b5d Generated table #127@1: 15718 keys, 349034 bytes
+2026/03/17-05:04:33.028 1b5d Compacted 1@1 + 4@2 files => 7004091 bytes
+2026/03/17-05:04:33.035 1b5d compacted to: files[ 0 0 4 0 0 0 0 ]
+2026/03/17-05:04:33.036 1b5d Delete type=2 #117
+2026/03/17-05:04:33.036 1b5d Delete type=2 #118
+2026/03/17-05:04:33.036 1b5d Delete type=2 #119
+2026/03/17-05:04:33.036 1b5d Delete type=2 #120
+2026/03/17-05:04:33.036 1b5d Delete type=2 #123

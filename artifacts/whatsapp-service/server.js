@@ -11,6 +11,7 @@ app.use(express.json());
 
 const PORT = process.env.WHATSAPP_SERVICE_PORT || 3001;
 const SESSIONS_DIR = path.join(__dirname, 'sessions');
+const API_SERVER_URL = process.env.API_SERVER_URL || 'http://localhost:8080';
 
 if (!fs.existsSync(SESSIONS_DIR)) {
   fs.mkdirSync(SESSIONS_DIR, { recursive: true });
@@ -61,6 +62,21 @@ function getPuppeteerConfig() {
   };
 }
 
+function clearChromeLocks(sessionId) {
+  // Remove stale Chrome lock files so Chromium can start cleanly after restart
+  const sessionDir = path.join(SESSIONS_DIR, `session-${sessionId}`);
+  const lockFiles = ['SingletonLock', 'SingletonCookie', 'SingletonSocket'];
+  for (const lockFile of lockFiles) {
+    const lockPath = path.join(sessionDir, lockFile);
+    try {
+      if (fs.existsSync(lockPath)) {
+        fs.unlinkSync(lockPath);
+        console.log(`[${sessionId}] Removed stale lock: ${lockFile}`);
+      }
+    } catch {}
+  }
+}
+
 function createSession(sessionId) {
   if (sessions.has(sessionId)) {
     const existing = sessions.get(sessionId);
@@ -68,6 +84,9 @@ function createSession(sessionId) {
     // Destroy existing if not connected
     try { existing.client.destroy(); } catch {}
   }
+
+  // Clear any stale Chrome locks before initializing
+  clearChromeLocks(sessionId);
 
   const client = new Client({
     authStrategy: new LocalAuth({
@@ -129,9 +148,31 @@ function createSession(sessionId) {
     sessions.delete(sessionId);
   });
 
-  client.on('message', (msg) => {
-    console.log(`[${sessionId}] Incoming message from ${msg.from}: ${msg.body}`);
-    // You can forward to api-server webhook here if needed
+  client.on('message', async (msg) => {
+    // Ignore WhatsApp status broadcasts and group chats
+    if (msg.from === 'status@broadcast' || msg.from.endsWith('@g.us')) return;
+
+    const body = msg.body || '';
+    console.log(`[${sessionId}] Incoming message from ${msg.from}: ${body}`);
+
+    try {
+      const res = await fetch(`${API_SERVER_URL}/api/chat/incoming`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sessionId,
+          from: msg.from,
+          message: body,
+          timestamp: msg.timestamp ? new Date(msg.timestamp * 1000).toISOString() : new Date().toISOString(),
+        }),
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        console.error(`[${sessionId}] Failed to forward message: ${res.status} ${text}`);
+      }
+    } catch (err) {
+      console.error(`[${sessionId}] Error forwarding message:`, err.message);
+    }
   });
 
   client.initialize().catch((err) => {
@@ -255,11 +296,35 @@ app.get('/sessions', (req, res) => {
   res.json(list);
 });
 
+// ─── Auto-restore saved sessions on startup ──────────────────────────────────
+
+function autoRestoreSessions() {
+  // LocalAuth stores data as: SESSIONS_DIR/session-{clientId}/
+  if (!fs.existsSync(SESSIONS_DIR)) return;
+
+  const entries = fs.readdirSync(SESSIONS_DIR);
+  const sessionIds = entries
+    .filter(e => e.startsWith('session-') && fs.statSync(path.join(SESSIONS_DIR, e)).isDirectory())
+    .map(e => e.replace(/^session-/, ''));
+
+  if (sessionIds.length === 0) return;
+
+  console.log(`Auto-restoring ${sessionIds.length} saved session(s)...`);
+  for (const sid of sessionIds) {
+    // Restore in background, don't block startup
+    setImmediate(() => {
+      console.log(`Restoring session: ${sid}`);
+      createSession(sid);
+    });
+  }
+}
+
 // ─── Start ──────────────────────────────────────────────────────────────────
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`WhatsApp service running on port ${PORT}`);
   console.log(`Sessions directory: ${SESSIONS_DIR}`);
+  autoRestoreSessions();
 });
 
 process.on('SIGTERM', async () => {

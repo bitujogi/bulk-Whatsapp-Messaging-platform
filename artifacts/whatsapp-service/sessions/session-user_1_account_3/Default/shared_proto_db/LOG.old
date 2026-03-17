@@ -1,0 +1,4 @@
+2026/03/17-05:03:01.862 1980 Creating DB /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_3/Default/shared_proto_db since it was missing.
+2026/03/17-05:03:01.921 1980 Reusing MANIFEST /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_3/Default/shared_proto_db/MANIFEST-000001
+2026/03/17-05:03:01.924 1980 Recovering log #3
+2026/03/17-05:03:01.925 1980 Reusing old log /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_3/Default/shared_proto_db/000003.log 

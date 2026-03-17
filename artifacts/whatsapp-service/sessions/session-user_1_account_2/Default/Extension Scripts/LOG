@@ -1,0 +1,4 @@
+2026/03/17-04:59:31.408 1675 Creating DB /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_2/Default/Extension Scripts since it was missing.
+2026/03/17-04:59:31.413 1675 Reusing MANIFEST /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_2/Default/Extension Scripts/MANIFEST-000001
+2026/03/17-04:59:31.414 1675 Recovering log #3
+2026/03/17-04:59:31.414 1675 Reusing old log /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_2/Default/Extension Scripts/000003.log 
