@@ -1,0 +1,5 @@
+2026/03/13-06:16:09.320 1286 Creating DB /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_2/Default/Local Storage/leveldb since it was missing.
+2026/03/13-06:16:09.353 1286 Reusing MANIFEST /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_2/Default/Local Storage/leveldb/MANIFEST-000001
+2026/03/13-07:56:21.108 1285 Level-0 table #5: started
+2026/03/13-07:56:21.112 1285 Level-0 table #5: 19586 bytes OK
+2026/03/13-07:56:21.115 1285 Delete type=0 #3
