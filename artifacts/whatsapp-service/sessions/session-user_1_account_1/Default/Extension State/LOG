@@ -1,2 +1,2 @@
-2026/03/13-06:15:23.344 1246 Creating DB /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Extension State since it was missing.
-2026/03/13-06:15:23.358 1246 Reusing MANIFEST /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Extension State/MANIFEST-000001
+2026/03/13-06:05:50.658 d5c Creating DB /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Extension State since it was missing.
+2026/03/13-06:05:50.675 d5c Reusing MANIFEST /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Extension State/MANIFEST-000001
