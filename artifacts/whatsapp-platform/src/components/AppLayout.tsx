@@ -115,11 +115,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <div className="p-4 border-t border-sidebar-border/50">
           <div className="flex items-center gap-3 px-4 py-3 bg-sidebar-accent rounded-xl mb-2">
             <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
-              {user.name.charAt(0).toUpperCase()}
+  {(user?.name || "U").charAt(0).toUpperCase()}            
+#  {user.name.charAt(0).toUpperCase()}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-white truncate">{user.name}</p>
-              <p className="text-xs text-sidebar-foreground/50 truncate">{user.company_name}</p>
+              <p className="text-sm font-medium text-white truncate">{user?.name || "User"}</p>
+              <p className="text-xs text-sidebar-foreground/50 truncate">{user?.company_name || ""}</p>
             </div>
           </div>
           <button 

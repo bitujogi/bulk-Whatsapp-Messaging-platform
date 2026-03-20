@@ -1,2 +1,2 @@
-2026/03/13-06:05:51.611 d4e Creating DB /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Service Worker/Database since it was missing.
-2026/03/13-06:05:51.621 d4e Reusing MANIFEST /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Service Worker/Database/MANIFEST-000001
+2026/03/20-10:24:12.052 78b01 Creating DB /root/Bulk-Message-Hub/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Service Worker/Database since it was missing.
+2026/03/20-10:24:12.060 78b01 Reusing MANIFEST /root/Bulk-Message-Hub/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Service Worker/Database/MANIFEST-000001

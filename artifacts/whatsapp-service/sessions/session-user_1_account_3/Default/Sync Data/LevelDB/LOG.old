@@ -1,4 +1,0 @@
-2026/03/17-05:03:01.530 1976 Creating DB /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_3/Default/Sync Data/LevelDB since it was missing.
-2026/03/17-05:03:01.858 1976 Reusing MANIFEST /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_3/Default/Sync Data/LevelDB/MANIFEST-000001
-2026/03/17-05:03:01.858 1976 Recovering log #3
-2026/03/17-05:03:01.858 1976 Reusing old log /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_3/Default/Sync Data/LevelDB/000003.log 

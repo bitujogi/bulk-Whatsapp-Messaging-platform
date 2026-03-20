@@ -1,2 +1,2 @@
-2026/03/13-06:05:50.537 d4f Creating DB /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Local Storage/leveldb since it was missing.
-2026/03/13-06:05:50.548 d4f Reusing MANIFEST /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Local Storage/leveldb/MANIFEST-000001
+2026/03/20-10:24:10.043 78afb Creating DB /root/Bulk-Message-Hub/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Local Storage/leveldb since it was missing.
+2026/03/20-10:24:10.051 78afb Reusing MANIFEST /root/Bulk-Message-Hub/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Local Storage/leveldb/MANIFEST-000001

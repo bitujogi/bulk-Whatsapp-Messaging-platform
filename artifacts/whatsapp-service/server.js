@@ -299,26 +299,31 @@ app.get('/sessions', (req, res) => {
 // ─── Auto-restore saved sessions on startup ──────────────────────────────────
 
 function autoRestoreSessions() {
-  // LocalAuth stores data as: SESSIONS_DIR/session-{clientId}/
   if (!fs.existsSync(SESSIONS_DIR)) return;
 
   const entries = fs.readdirSync(SESSIONS_DIR);
+
   const sessionIds = entries
-    .filter(e => e.startsWith('session-') && fs.statSync(path.join(SESSIONS_DIR, e)).isDirectory())
+    .filter(e => e.startsWith('session-'))
     .map(e => e.replace(/^session-/, ''));
 
-  if (sessionIds.length === 0) return;
+  console.log(`Found ${sessionIds.length} saved sessions`);
 
-  console.log(`Auto-restoring ${sessionIds.length} saved session(s)...`);
   for (const sid of sessionIds) {
-    // Restore in background, don't block startup
-    setImmediate(() => {
-      console.log(`Restoring session: ${sid}`);
-      createSession(sid);
-    });
+    // ❌ Skip if already running
+    if (sessions.has(sid)) continue;
+
+    console.log(`Restoring session safely: ${sid}`);
+
+    setTimeout(() => {
+      try {
+        createSession(sid);
+      } catch (err) {
+        console.error(`Restore failed for ${sid}:`, err.message);
+      }
+    }, 3000); // delay prevents crash
   }
 }
-
 // ─── Start ──────────────────────────────────────────────────────────────────
 
 app.listen(PORT, '0.0.0.0', () => {

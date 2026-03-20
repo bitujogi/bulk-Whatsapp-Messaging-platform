@@ -1,2 +1,2 @@
-2026/03/13-06:05:50.584 d58 Creating DB /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Extension Scripts since it was missing.
-2026/03/13-06:05:50.609 d58 Reusing MANIFEST /home/runner/workspace/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Extension Scripts/MANIFEST-000001
+2026/03/20-10:24:10.077 78af6 Creating DB /root/Bulk-Message-Hub/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Extension Scripts since it was missing.
+2026/03/20-10:24:10.081 78af6 Reusing MANIFEST /root/Bulk-Message-Hub/artifacts/whatsapp-service/sessions/session-user_1_account_1/Default/Extension Scripts/MANIFEST-000001
